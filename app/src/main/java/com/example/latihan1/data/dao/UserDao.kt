@@ -1,0 +1,31 @@
+package com.example.latihan1.data.dao
+
+import androidx.room.Dao
+import androidx.room.Delete
+import androidx.room.Insert
+import androidx.room.Query
+import androidx.room.Update
+import com.example.latihan1.data.entity.User
+
+@Dao
+interface UserDao {
+    @Query("SELECT * FROM user")
+    fun getAll(): List<User>
+
+    @Query("SELECT * FROM user WHERE uid IN (:userIds)")
+    fun loadAllByIds(userIds: IntArray): List<User>
+
+    @Insert
+    fun insertAll(vararg users: User)
+
+    @Delete
+    fun delete(user: User)
+
+    // Untuk mengambil data bedasarkan uid
+    @Query("SELECT * FROM user WHERE uid = :uid")
+    fun get(uid: Int) : User
+
+    // Untuk mengupdate data
+    @Update
+    fun update(user: User)
+}
